@@ -1,14 +1,14 @@
-# Word2Vec to BERT (based on Glove Report)
+# French medical entity recognition from Word2Vec to BERT
 
-Course practical on **Foundation of LLM** : from static word embeddings (Word2Vec, FastText, GloVe) to a contextual Transformer (BERT), evaluated on French medical named entity recognition. 
+How much does context help identify medical entities? In the reported QUAERO experiments, multilingual BERT reached **0.558 entity-level test F1**, compared with **0.340** for the strongest static embedding setup. The comparison spans two tagger architectures and eight static embedding choices.
 
-## Highlights
+## What’s inside
 
 - Experiment 1 — toy corpus: GloVe and SGNS implemented from scratch in numpy (AdaGrad, GloVe weighting f(x)=(x/x_max)^0.75); analogy accuracy GloVe 82.4% vs SGNS 58.8% after balancing per-word contexts.
 - Experiment 2, step 1 — word embedding training: Word2Vec CBOW / Skip-gram, FastText CBOW and GloVe (train_glove.py) trained on the QUAERO FrenchMed & FrenchPress corpora.
 - Experiment 2, step 2 — NER comparison: token-level NER with LSTM / CNN taggers on 8 static embeddings × 2 architectures (16 runs) plus a multilingual BERT baseline; strict seqeval entity-level F1.
 - Training schedule fixed (20 epochs, patience 5 instead of 3/1): best static test F1 rose from 0.23 to 0.34 (Press FastText); GloVe is the best medical embedding (0.285); BERT leads at 0.558.
-- Coursework project; corpus and model weights are not committed.
+- The corpus and model weights are not committed.
 
 ## Layout
 
