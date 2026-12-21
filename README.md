@@ -1,6 +1,18 @@
-# French medical entity recognition from Word2Vec to BERT
+# French Medical Entity Recognition
 
 How much does context help identify medical entities? In the reported QUAERO experiments, multilingual BERT reached **0.558 entity-level test F1**, compared with **0.340** for the strongest static embedding setup. The comparison spans two tagger architectures and eight static embedding choices.
+
+[Open the tagger comparison](experiment2/step2_ner_comparison/TP2_NER_Ran_Lu.ipynb) · [Project index](https://github.com/lllllllllLLLLLR/lllllllllLLLLLR#projects-by-research-area) · October 2026 GitHub archive
+
+![BERT precision, recall and strict entity F1 on the development split. The test comparison is reported separately.](docs/figures/ner-dev.png)
+
+_BERT precision, recall and strict entity F1 on the development split. The test comparison is reported separately._ [Notebook · cell 14](experiment2/step2_ner_comparison/TP2_NER_Ran_Lu.ipynb)
+
+## What to check
+
+The tagger, tokenizer and pretraining also change across systems. The F1 gap alone cannot isolate the effect of context. Inspect partial entity spans separately from missed entities.
+
+Use the archived output to inspect development curves. Training requires separate access to the corpus and model files.
 
 ## What’s inside
 
@@ -13,7 +25,7 @@ How much does context help identify medical entities? In the reported QUAERO exp
 ## Layout
 
 ```
-word2vec-to-bert/
+french-medical-ner/
 ├── experiment1/                          # toy-corpus experiment
 │   ├── 01_toy_corpus.py                  # toy corpus generation
 │   ├── 02_glove_scratch.py               # GloVe from scratch
